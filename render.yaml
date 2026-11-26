@@ -1,0 +1,19 @@
+# Blueprint de Render: despliega SOLO la API (Express). El cliente va en Vercel.
+services:
+  - type: web
+    name: silicon-access-api        # define la URL: https://silicon-access-api.onrender.com
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: PUBLIC_BASE_URL      # URL pública de Vercel, sin "/" final
+        sync: false
+      - key: CORS_ORIGIN          # opcional: la misma URL de Vercel
+        sync: false
+      - key: MONGODB_URI          # opcional: sin esto usa memoria
+        sync: false
