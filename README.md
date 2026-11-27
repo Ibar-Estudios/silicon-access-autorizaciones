@@ -149,15 +149,6 @@ El prototipo tiene siete pantallas. Todo el contenido se genera desde el servido
   </tr>
 </table>
 
-<details>
-<summary>Ver también Resumen y Hallazgos</summary>
-
-![Resumen](docs/img/resumen.png)
-
-![Hallazgos](docs/img/hallazgos.png)
-
-</details>
-
 ## Cómo probarlo
 
 Necesitan [Node.js](https://nodejs.org) 22 o superior (es con el que lo probé). **No hace falta instalar una base de datos**: sin configuración extra, el prototipo guarda todo en memoria y se reinicia al apagarlo, lo cual alcanza para presentarlo.
