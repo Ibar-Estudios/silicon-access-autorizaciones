@@ -5,7 +5,7 @@ import { cap } from './dates.js';
 import { entryNotesFor, requirementsModel } from './requirements.js';
 
 export function buildInvitationView({ authorization, barrio, resident, window: w, config, links }) {
-  const req = requirementsModel(config);
+  const req = requirementsModel(config, 'autoregistro');  
   const notes = entryNotesFor(config, 'autoregistro').map((n) => ({ title: n.title, text: n.text }));
 
   return {

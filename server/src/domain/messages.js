@@ -20,7 +20,7 @@ function manual({ barrio, resident, window: w, links, config }) {
     text: join([
       `👋 ${resident.name} te invita al barrio privado ${barrio.name} (Unidad ${resident.unit})`,
       dateBlock(w),
-      requirementsText(config),
+      requirementsText(config, 'manual'),
       entry(config, 'manual'),
       `📍 Cómo llegar: tocá el link para abrir el mapa 👇\n${links.map}`,
       'Gracias por tu colaboración 🙏',
@@ -37,7 +37,7 @@ function autoregistro({ barrio, resident, window: w, links, config }) {
     text: join([
       `👋 ${resident.name} te invita al barrio privado ${barrio.name} ${when}`,
       `📝 Para agilizar tu ingreso, completá tus datos en este link (te lleva 1 minuto). Vas a necesitar nombre, apellido, DNI y email:\n${links.invite}`,
-      requirementsText(config),
+      requirementsText(config, 'autoregistro'),
       entry(config, 'autoregistro'),
     ]),
     guide: 'Tu invitado va a recibir un link para completar sus datos y agilizar su ingreso.',
@@ -58,7 +58,7 @@ function servicioParticular({ barrio, resident, window: w, links, config, servic
       `🔧 ${resident.name} autorizó tu ingreso al barrio privado ${barrio.name} (Unidad ${resident.unit}).`,
       dateInline(w),
       `🛡️ Al llegar a la guardia indicá:\n• Servicio o empresa: ${serviceName}\n• Quién te autoriza: ${resident.name}`,
-      requirementsText(config),
+      requirementsText(config, 'servicio_particular'),
       entry(config, 'servicio_particular'),
       `📍 Cómo llegar: ${links.map}`,
     ]),

@@ -11,7 +11,11 @@ export const BARRIO = {
 
 export const DEFAULT_CONFIG = {
   requirements: {
-    always: [{ id: 'dni', text: 'DNI', note: '' }],
+    always: [
+      { id: 'dni', text: 'DNI', note: '' },
+      // Solo para servicios particulares (C). Sin `appliesTo` el requisito vale para todos.
+      { id: 'seguro_vida', text: 'Seguro de vida vigente', note: '', appliesTo: ['servicio_particular'] },
+    ],
     vehicle: [
       { id: 'licencia', text: 'Licencia de conducir vigente', note: '' },
       {

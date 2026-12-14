@@ -46,6 +46,7 @@ const item = z.object({
   id: z.string().max(40).optional(),
   text: z.string().trim().min(1, 'El texto es obligatorio').max(120),
   note: z.string().trim().max(120).optional().default(''),
+  appliesTo: z.array(z.enum(AUTH_TYPES)).optional(),   // ← nuevo
 });
 
 export const configInput = z.object({

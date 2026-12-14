@@ -162,4 +162,17 @@ describe('autoregistro: formulario, confirmación y email salen de la misma fuen
     assert.doesNotMatch(html, /<script>alert/);
     assert.match(html, /&lt;script&gt;/);
   });
+
+  it('el seguro de vida solo se pide en servicio particular', () => {
+    assert.match(buildMessage('servicio_particular', base(SAME)).text, /Seguro de vida/);
+    assert.doesNotMatch(buildMessage('manual', base(SAME)).text, /Seguro de vida/);
+  });
+  it('el servicio particular no muestra requisitos de otros tipos', () => {
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.requirements.always.push({
+      id: 'prueba', text: 'Requisito solo de visitas', note: '', appliesTo: ['manual'],
+    });
+    assert.match(buildMessage('manual', base(SAME, config)).text, /Requisito solo de visitas/);
+    assert.doesNotMatch(buildMessage('servicio_particular', base(SAME, config)).text, /Requisito solo de visitas/);
+  });
 });
