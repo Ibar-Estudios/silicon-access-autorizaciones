@@ -7,6 +7,7 @@ import { legacyMessage } from './domain/legacy.js';
 import { buildInvitationView } from './domain/invitation.js';
 import { renderInvitationEmail } from './domain/emailTemplate.js';
 import { newCode } from './domain/ids.js';
+import { DEMO_TOKEN } from './seed.js';
 
 const MAX_WINDOW_MS = 31 * 24 * 3600 * 1000;
 
@@ -96,7 +97,11 @@ export function createService({ store, publicBaseUrl }) {
     /** Vista previa pura: devuelve el mensaje propuesto y el actual (reconstruido). */
     async preview(input) {
       const config = await store.getConfig();
-      const auth = draft(input);
+      const auth = draft({
+        ...input,
+        shortCode: input.shortCode ?? 'demoMapa1',
+        token: input.token ?? DEMO_TOKEN,
+      });
       const ctx = context({ input, auth, config });
       return {
         draft: { token: auth.token, shortCode: auth.shortCode, start: auth.start, end: auth.end },

@@ -36,7 +36,7 @@ export default function EmailPreview() {
             <div className="small muted">Asunto</div>
             <strong>{email.subject}</strong>
           </div>
-          <iframe className="email-frame" title="Vista previa del email" srcDoc={email.html} sandbox="" />
+          <iframe className="email-frame" title="Vista previa del email" srcDoc={email.html.replace('<head>', '<head><base target="_blank">')} sandbox="allow-popups allow-popups-to-escape-sandbox" />
         </div>
       )}
     </div>
